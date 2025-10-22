@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZA WARUDO | Admin Dashboard</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        /* Custom Colors for Dio Brando Theme */
+        :root {
+            --color-black: #0A0A0A; 
+            --color-maroon: #6B0A0A; 
+            --color-gold: #FFD700; 
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-black);
+            color: #E5E7EB; 
+        }
+        .gold-text { color: var(--color-gold); }
+        .maroon-bg { background-color: var(--color-maroon); }
+        .bg-black-custom { background-color: var(--color-black); }
+
+        /* Custom Input & Button Styling */
+        input, textarea, select {
+            background-color: #1f2937 !important; 
+            border: 1px solid #374151 !important;
+            color: white !important;
+            transition: border-color 0.3s;
+        }
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--color-gold) !important;
+            box-shadow: 0 0 0 1px var(--color-gold) !important;
+        }
+        .btn-action {
+            background-color: var(--color-gold);
+            color: var(--color-black);
+            transition: all 0.3s;
+        }
+        .btn-action:hover {
+            background-color: #FFECB3;
+            box-shadow: 0 4px 10px rgba(255, 215, 0, 0.4);
+        }
+        /* Table Styling */
+        th { font-weight: 600; }
+        td { word-break: break-word; }
+        
+    </style>
+</head>
+<body class="bg-black-custom min-h-screen">
+    <header class="maroon-bg p-4 shadow-xl sticky top-0 z-10 border-b-4 border-yellow-600">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="text-3xl font-extrabold gold-text hover:text-white transition">
+                ZA WARUDO <span class="text-sm font-light text-white ml-2">Admin Panel</span>
+            </a>
+            <div class="flex items-center space-x-4">
+                <span class="text-xs text-gray-300 hidden sm:inline">Admin ID: <span id="user-id-display" class="font-mono text-yellow-300">Loading...</span></span>
+                <button onclick="logoutAdmin()" class="bg-black-custom text-red-400 hover:bg-gray-800 px-3 py-2 rounded-lg font-medium transition">
+                    <i data-lucide="log-out" class="w-5 h-5 inline-block mr-1"></i> Logout
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="dashboard-content" class="max-w-7xl mx-auto p-4 sm:p-8">
+
+        <!-- OVERVIEW & STATS SECTION -->
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold gold-text mb-6">Overview & Data Visual</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                
+                <!-- Stat Cards -->
+                <div class="grid grid-cols-2 gap-4 lg:col-span-1">
+                    <div class="bg-gray-900 p-5 rounded-xl border border-red-900 shadow-lg">
+                        <p class="text-sm text-gray-400 flex items-center"><i data-lucide="mail" class="w-4 h-4 mr-2 text-red-400"></i> Konsultasi</p>
+                        <p class="text-3xl font-extrabold gold-text mt-1" id="total-consultation-count">0</p>
+                    </div>
+                    <div class="bg-gray-900 p-5 rounded-xl border border-red-900 shadow-lg">
+                        <p class="text-sm text-gray-400 flex items-center"><i data-lucide="message-square" class="w-4 h-4 mr-2 text-red-400"></i> Testimoni</p>
+                        <p class="text-3xl font-extrabold gold-text mt-1" id="total-testimonial-count">0</p>
+                    </div>
+                    <div class="bg-gray-900 p-5 rounded-xl border border-red-900 shadow-lg">
+                        <p class="text-sm text-gray-400 flex items-center"><i data-lucide="bar-chart-2" class="w-4 h-4 mr-2 text-red-400"></i> Proyek Aktif</p>
+                        <p class="text-3xl font-extrabold gold-text mt-1" id="total-project-count">0</p>
+                    </div>
+                    <!-- Boost Meter Simulation -->
+                    <div class="bg-gray-900 p-5 rounded-xl border-4 border-yellow-600 shadow-2xl">
+                        <p class="text-sm text-gray-400 font-bold">BOOST METER (85%)</p>
+                        <div class="w-full bg-red-900 rounded-full h-4 mt-2 mb-1">
+                            <div class="bg-yellow-400 h-4 rounded-full" style="width: 85%;"></div>
+                        </div>
+                        <p class="text-xs text-yellow-400">Kesiapan Dominasi Pasar</p>
+                    </div>
+                </div>
+
+                <!-- Chart Report (Data Visual) -->
+                <div class="lg:col-span-2 bg-gray-900 p-6 rounded-xl border border-red-900 shadow-lg h-96">
+                    <h3 class="text-xl font-bold text-white mb-4">Laporan Performance Agensi (6 Bulan)</h3>
+                    <div class="h-72">
+                         <canvas id="myChart" class="w-full h-full"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KONSULTASI REQUESTS TABLE -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold gold-text mb-4 border-b border-red-900 pb-2">
+                Permintaan Konsultasi Masuk (Read & Delete)
+            </h2>
+            <div class="bg-gray-900 rounded-xl overflow-x-auto shadow-xl">
+                <table class="min-w-full table-auto">
+                    <thead>
+                        <tr class="maroon-bg text-white uppercase text-sm leading-normal">
+                            <th class="py-3 px-4 text-left">Nama Klien</th>
+                            <th class="py-3 px-4 text-left">WhatsApp</th>
+                            <th class="py-3 px-4 text-left">Paket Diminati</th>
+                            <th class="py-3 px-4 text-left">Waktu Masuk</th>
+                            <th class="py-3 px-4 text-center">Hapus</th>
+                        </tr>
+                    </thead>
+                    <tbody id="consultation-table-body" class="text-gray-200 text-sm font-light">
+                        <!-- Data will be inserted by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- PROJECT TRACKER MANAGEMENT (CRUD) - BARU -->
+        <section id="project-form-section" class="mb-12">
+            <h2 class="text-2xl font-bold gold-text mb-4 border-b border-red-900 pb-2">
+                Project Tracker Realtime (CRUD)
+            </h2>
+
+            <!-- Form (CREATE/UPDATE Project) -->
+            <div class="bg-gray-900 p-6 rounded-xl border border-yellow-600/50 shadow-xl mb-8">
+                <h3 id="form-title-project" class="text-xl font-bold text-white mb-4">TAMBAH PROYEK BARU</h3>
+                <form id="project-form" onsubmit="handleProjectSubmit(event)" class="space-y-4">
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="project-clientName" class="block text-sm font-medium gold-text mb-1">Nama Klien (Brand)</label>
+                            <input type="text" id="project-clientName" required class="w-full px-4 py-2 rounded-lg" name="clientName">
+                        </div>
+                         <div>
+                            <label for="project-serviceType" class="block text-sm font-medium gold-text mb-1">Tipe Layanan</label>
+                            <input type="text" id="project-serviceType" required class="w-full px-4 py-2 rounded-lg" placeholder="Contoh: Optimisasi Produk" name="serviceType">
+                        </div>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                         <div>
+                            <label for="project-manager" class="block text-sm font-medium gold-text mb-1">Project Manager</label>
+                            <input type="text" id="project-manager" required class="w-full px-4 py-2 rounded-lg" placeholder="Contoh: Alexius Vian" name="manager">
+                        </div>
+                        <div>
+                            <label for="project-status" class="block text-sm font-medium gold-text mb-1">Status Proyek</label>
+                            <select id="project-status" required class="w-full px-4 py-2 rounded-lg" name="status">
+                                <option value="Active">Active</option>
+                                <option value="Review">Review</option>
+                                <option value="Completed">Completed</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="flex space-x-4">
+                        <button type="submit" class="btn-action text-black px-4 py-2 rounded-lg font-bold transition flex-grow">
+                            SIMPAN PROYEK
+                        </button>
+                        <button type="button" onclick="cancelEditProject()" class="bg-red-700 text-white px-4 py-2 rounded-lg font-bold hover:bg-red-600 transition">
+                            <i data-lucide="x" class="w-5 h-5 inline-block mr-1"></i> Batal / Reset
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Projects List -->
+             <div class="bg-gray-900 rounded-xl overflow-x-auto shadow-xl">
+                <table class="min-w-full table-auto">
+                    <thead>
+                        <tr class="maroon-bg text-white uppercase text-sm leading-normal">
+                            <th class="py-3 px-4 text-left">Brand Klien</th>
+                            <th class="py-3 px-4 text-left">Layanan</th>
+                            <th class="py-3 px-4 text-left">Status</th>
+                            <th class="py-3 px-4 text-left">Manajer</th>
+                            <th class="py-3 px-4 text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="project-table-body" class="text-gray-200 text-sm font-light">
+                        <!-- Data will be inserted by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+        <!-- TESTIMONIAL MANAGEMENT (CRUD) -->
+        <section id="testimonial-form-section" class="mb-12">
+            <h2 class="text-2xl font-bold gold-text mb-4 border-b border-red-900 pb-2">
+                Kelola Testimoni Klien (CRUD)
+            </h2>
+
+            <!-- Form (CREATE/UPDATE Testimonial) -->
+            <div class="bg-gray-900 p-6 rounded-xl border border-yellow-600/50 shadow-xl mb-8">
+                <h3 id="form-title-testi" class="text-xl font-bold text-white mb-4">TAMBAH TESTIMONI BARU</h3>
+                <form id="testimonial-form" onsubmit="handleTestimonialSubmit(event)" class="space-y-4">
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="testi-name" class="block text-sm font-medium gold-text mb-1">Nama Klien (Brand)</label>
+                            <input type="text" id="testi-name" required class="w-full px-4 py-2 rounded-lg" name="name">
+                        </div>
+                         <div>
+                            <label for="testi-clientSince" class="block text-sm font-medium gold-text mb-1">Klien Sejak (Contoh: 2024)</label>
+                            <input type="text" id="testi-clientSince" required class="w-full px-4 py-2 rounded-lg" name="clientSince">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="testi-quote" class="block text-sm font-medium gold-text mb-1">Kutipan Testimoni</label>
+                        <textarea id="testi-quote" rows="3" required class="w-full px-4 py-2 rounded-lg" name="quote"></textarea>
+                    </div>
+                    <div class="flex space-x-4">
+                        <button type="submit" class="btn-action text-black px-4 py-2 rounded-lg font-bold transition flex-grow">
+                            SIMPAN TESTIMONI
+                        </button>
+                        <button type="button" onclick="cancelEdit()" class="bg-red-700 text-white px-4 py-2 rounded-lg font-bold hover:bg-red-600 transition">
+                            <i data-lucide="x" class="w-5 h-5 inline-block mr-1"></i> Batal / Reset
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Testimonials List -->
+             <div class="bg-gray-900 rounded-xl overflow-x-auto shadow-xl">
+                <table class="min-w-full table-auto">
+                    <thead>
+                        <tr class="maroon-bg text-white uppercase text-sm leading-normal">
+                            <th class="py-3 px-4 text-left">Brand</th>
+                            <th class="py-3 px-4 text-left max-w-sm">Kutipan</th>
+                            <th class="py-3 px-4 text-left">Reaksi (Live)</th>
+                            <th class="py-3 px-4 text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="testimonial-table-body" class="text-gray-200 text-sm font-light">
+                        <!-- Data will be inserted by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Link External JavaScript -->
+    <script type="module" src="dashboard.js"></script>
+    <script>
+        // Ensure Lucide icons are rendered
+        window.addEventListener('load', () => lucide.createIcons());
+    </script>
+</body>
+</html>
+

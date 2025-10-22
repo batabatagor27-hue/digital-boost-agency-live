@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZA WARUDO | Admin Login</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --color-black: #0A0A0A; 
+            --color-maroon: #6B0A0A; 
+            --color-gold: #FFD700; 
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-black);
+            color: #E5E7EB; 
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .login-card {
+            background-color: #1f2937; /* Darker secondary background */
+            border: 2px solid var(--color-maroon);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            max-width: 400px;
+            width: 90%;
+            padding: 2rem;
+        }
+        input {
+            background-color: #111827;
+            border-color: #374151;
+            color: white;
+        }
+        input:focus {
+            border-color: var(--color-gold) !important;
+            box-shadow: 0 0 0 1px var(--color-gold) !important;
+        }
+        .btn-gold {
+            background-color: var(--color-gold);
+            color: var(--color-black);
+            transition: all 0.3s;
+        }
+        .btn-gold:hover {
+            background-color: #FFECB3;
+            box-shadow: 0 4px 10px rgba(255, 215, 0, 0.5);
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="login-card rounded-xl">
+        <h1 class="text-4xl font-extrabold text-center mb-2" style="color: var(--color-gold);">ZA WARUDO</h1>
+        <p class="text-center text-gray-400 mb-6">Akses Eksklusif Tim Admin</p>
+
+        <form id="login-form" onsubmit="handleLogin(event)">
+            
+            <label for="email" class="block text-sm font-medium text-gray-300 mb-1 mt-4">Email Admin (Terdaftar di Firebase)</label>
+            <input type="email" id="admin-email" name="email" placeholder="email.tim@digitalboost.id" required class="w-full px-4 py-2 rounded-lg border">
+
+            <label for="password" class="block text-sm font-medium text-gray-300 mb-1 mt-4">Password</label>
+            <input type="password" id="admin-password" name="password" placeholder="********" required class="w-full px-4 py-2 rounded-lg border">
+
+            <p id="error-message" class="text-red-500 text-sm mt-3 hidden">Error: Cek kembali email dan password Anda.</p>
+            
+            <button type="submit" id="login-button" class="btn-gold w-full mt-6 py-3 rounded-lg font-bold">
+                LOGIN ZA WARUDO!
+            </button>
+            <a href="index.html" class="block text-center text-gray-500 hover:text-gray-300 transition mt-4 text-sm">Kembali ke Beranda</a>
+        </form>
+    </div>
+
+    <!-- Script Login (Tambahkan ke login_page.html) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        
+        const FIREBASE_CONFIG = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+        const errorMessage = document.getElementById('error-message');
+        const loginButton = document.getElementById('login-button');
+
+        // PENTING: Inisialisasi Firebase
+        const app = initializeApp(FIREBASE_CONFIG);
+        const auth = getAuth(app);
+
+        async function handleLogin(event) {
+            event.preventDefault();
+            errorMessage.classList.add('hidden');
+            loginButton.disabled = true;
+            loginButton.textContent = 'Authenticating...';
+
+            const email = document.getElementById('admin-email').value;
+            const password = document.getElementById('admin-password').value;
+
+            try {
+                // Menggunakan otentikasi Email/Password
+                await signInWithEmailAndPassword(auth, email, password);
+                
+                // Jika sukses, arahkan ke dashboard.html
+                window.location.href = 'dashboard.html';
+
+            } catch (error) {
+                console.error("Login Failed:", error.code);
+                errorMessage.textContent = "Akses ditolak. Cek kembali kredensial atau periksa domain Firebase.";
+                errorMessage.classList.remove('hidden');
+            } finally {
+                loginButton.disabled = false;
+                loginButton.textContent = 'LOGIN ZA WARUDO!';
+            }
+        }
+        
+        window.handleLogin = handleLogin;
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIO AGENCY | ZA WARUDO Digital Services</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- External CSS for custom theme and effects -->
+    <link rel="stylesheet" href="main.css">
+    <!-- Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-black-custom">
+
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress"></div>
+
+    <!-- Floating WhatsApp CTA -->
+    <a href="https://wa.me/6287812345678" target="_blank" id="whatsapp-cta" class="bg-green-500 text-white p-3 rounded-full flex items-center space-x-2 text-sm">
+        <i data-lucide="message-square" class="w-5 h-5"></i>
+        <span class="hidden md:inline-block font-bold">Chat Bang Reyy 💬</span>
+    </a>
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-black-custom border-b border-red-900/50 shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center">
+                    <a href="#" id="logo-link" class="text-3xl font-extrabold gold-text tracking-widest text-shadow-gold logo-easter-egg">
+                        DIO<span class="maroon-bg px-1 rounded-md text-black ml-1">AGENCY</span>
+                    </a>
+                </div>
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex space-x-8 text-sm font-medium" id="desktop-nav">
+                    <a href="#about" class="gold-text hover:text-yellow-600 transition duration-150">Tentang Kami</a>
+                    <a href="#layanan" class="gold-text hover:text-yellow-600 transition duration-150">Layanan</a>
+                    <a href="#portofolio" class="gold-text hover:text-yellow-600 transition duration-150">Portofolio</a>
+                    <a href="#testimoni" class="gold-text hover:text-yellow-600 transition duration-150">Testimoni</a>
+                    <a href="#faq" class="gold-text hover:text-yellow-600 transition duration-150">FAQ</a>
+                    <!-- Language Toggle (Desktop) -->
+                    <div class="flex items-center space-x-2">
+                        <button onclick="setLanguage('id')" id="lang-id" class="text-xs font-bold text-yellow-400">ID</button>
+                        <span class="text-gray-600">|</span>
+                        <button onclick="setLanguage('en')" id="lang-en" class="text-xs text-gray-500 hover:text-yellow-400 transition">EN</button>
+                    </div>
+                </nav>
+                <div class="flex items-center space-x-4">
+                    <a href="#kontak" class="btn-gold px-4 py-2 text-sm rounded-lg hover:shadow-lg hidden sm:inline-flex">Hubungi Kami</a>
+                    <button onclick="toggleLoginModal(true)" class="maroon-bg text-white px-4 py-2 text-sm rounded-lg font-bold hover:bg-red-700 transition duration-300">
+                        ZA WARUDO
+                    </button>
+                    <button id="mobile-menu-button" class="md:hidden text-white focus:outline-none p-2 rounded-md">
+                        <svg class="w-6 h-6 gold-text" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="md:hidden hidden bg-gray-900 absolute w-full shadow-2xl">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#about" class="gold-text hover:bg-red-900 block px-3 py-2 rounded-md text-base font-medium">Tentang Kami</a>
+                <a href="#layanan" class="gold-text hover:bg-red-900 block px-3 py-2 rounded-md text-base font-medium">Layanan</a>
+                <a href="#portofolio" class="gold-text hover:bg-red-900 block px-3 py-2 rounded-md text-base font-medium">Portofolio</a>
+                <a href="#testimoni" class="gold-text hover:bg-red-900 block px-3 py-2 rounded-md text-base font-medium">Testimoni</a>
+                <a href="#faq" class="gold-text hover:bg-red-900 block px-3 py-2 rounded-md text-base font-medium">FAQ</a>
+                <a href="#kontak" class="btn-gold w-full text-center block py-2 rounded-md text-base font-bold mt-2">Hubungi Kami</a>
+                <!-- Language Toggle (Mobile) -->
+                <div class="flex justify-center items-center space-x-4 py-2 border-t border-gray-700">
+                    <button onclick="setLanguage('id')" id="lang-id-mobile" class="text-sm font-bold text-yellow-400">ID</button>
+                    <span class="text-gray-600">|</span>
+                    <button onclick="setLanguage('en')" id="lang-en-mobile" class="text-sm text-gray-500 hover:text-yellow-400 transition">EN</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- Hero Section (Parallax) -->
+        <div class="hero-container" id="hero-container">
+            <div class="parallax-layer parallax-background" style="background-image: linear-gradient(rgba(0, 0, 0, 0.9), var(--color-black) 90%), url('https://placehold.co/1200x800/1a1a1a/454545?text=Digital+Dominance');"></div>
+            <div class="parallax-layer parallax-foreground">
+                <section id="hero" class="py-20 md:py-32 text-center">
+                    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="section-fade-in section-visible">
+                            <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold gold-text mb-6 leading-tight text-shadow-gold">
+                                WAKTU TELAH BERHENTI. BANGUN DOMINASIMU.
+                            </h1>
+                            <p class="text-lg md:text-xl text-gray-300 mb-10 max-w-3xl mx-auto">
+                                Kami merancang solusi digital premium, bukan sekadar website. Dapatkan performa terbaik yang tak tertandingi di pasar digital.
+                            </p>
+                            <a href="#layanan" class="btn-gold px-8 py-4 text-lg rounded-xl font-bold uppercase tracking-wider shadow-lg">
+                                Lihat Kekuatan Kami
+                            </a>
+                        </div>
+                    </div>
+                </section>
+                <div class="pt-20"></div>
+            </div>
+        </div>
+
+        <!-- About/Trust Section -->
+        <section id="about" class="py-16 md:py-24 bg-black-custom section-fade-in">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold gold-text mb-2">KENAPA HARUS KAMI?</h2>
+                    <p class="text-gray-400 text-lg">Kepercayaan adalah mata uang terpenting. Ini alasannya.</p>
+                </div>
+                
+                <!-- Trust Points -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+                    <div class="p-6 rounded-xl maroon-bg text-white shadow-2xl hover:scale-[1.03] transition-transform duration-300">
+                        <i data-lucide="check-circle" class="w-8 h-8 gold-text mb-3"></i>
+                        <h3 class="text-xl font-semibold gold-text mb-2">Tumbuh Bareng Klien</h3>
+                        <p class="text-sm text-gray-200">Filosofi kami adalah *scaling* bersama. Kami untung jika kamu untung.</p>
+                    </div>
+                    <div class="p-6 rounded-xl bg-gray-900 border border-red-900 shadow-xl hover:scale-[1.03] transition-transform duration-300">
+                        <i data-lucide="globe" class="w-8 h-8 gold-text mb-3"></i>
+                        <h3 class="text-xl font-semibold gold-text mb-2">Mindset Global</h3>
+                        <p class="text-sm text-gray-400">Tim kami lokal, tapi strategi yang digunakan berstandar internasional.</p>
+                    </div>
+                    <div class="p-6 rounded-xl maroon-bg text-white shadow-2xl hover:scale-[1.03] transition-transform duration-300">
+                        <i data-lucide="eye" class="w-8 h-8 gold-text mb-3"></i>
+                        <h3 class="text-xl font-semibold gold-text mb-2">Proses Transparan</h3>
+                        <p class="text-sm text-gray-200">Tidak ada *hidden fees*. Laporan dan progres kerja dapat diakses kapan saja.</p>
+                    </div>
+                    <div class="p-6 rounded-xl bg-gray-900 border border-red-900 shadow-xl hover:scale-[1.03] transition-transform duration-300">
+                        <i data-lucide="trending-up" class="w-8 h-8 gold-text mb-3"></i>
+                        <h3 class="text-xl font-semibold gold-text mb-2">Hasil Nyata</h3>
+                        <p class="text-sm text-gray-400">Fokus pada angka konversi dan ROI, bukan sekadar *likes* dan *followers*.</p>
+                    </div>
+                </div>
+                
+                <!-- Partner Logo Bar (Badge Klien) -->
+                <div class="mt-16 text-center border-t border-b border-gray-700 py-8">
+                    <p class="text-gray-500 uppercase tracking-widest text-sm mb-4">Dipercaya oleh pemilik toko di:</p>
+                    <div class="flex justify-center items-center space-x-6 sm:space-x-12 flex-wrap">
+                        <img src="https://placehold.co/100x40/0A0A0A/FFD700?text=Shopee" alt="Logo Shopee" class="h-8 opacity-60 hover:opacity-100 transition duration-300 grayscale hover:grayscale-0">
+                        <img src="https://placehold.co/100x40/0A0A0A/FFD700?text=Tokopedia" alt="Logo Tokopedia" class="h-8 opacity-60 hover:opacity-100 transition duration-300 grayscale hover:grayscale-0">
+                        <img src="https://placehold.co/100x40/0A0A0A/FFD700?text=TikTok" alt="Logo TikTok Shop" class="h-8 opacity-60 hover:opacity-100 transition duration-300 grayscale hover:grayscale-0">
+                        <img src="https://placehold.co/100x40/0A0A0A/FFD700?text=Lazada" alt="Logo Lazada" class="h-8 opacity-60 hover:opacity-100 transition duration-300 grayscale hover:grayscale-0">
+                    </div>
+                </div>
+
+                <!-- Visi & Misi -->
+                <div class="mt-16 pt-8 border-t border-red-900 grid md:grid-cols-2 gap-10">
+                    <div>
+                        <h2 class="text-2xl font-bold gold-text mb-3">Visi Kami</h2>
+                        <p class="text-gray-300">Menjadi agensi pengelolaan toko online terpercaya yang membawa dampak nyata bagi pertumbuhan bisnis digital di Indonesia.</p>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold gold-text mb-3">Misi Kami</h2>
+                        <ul class="space-y-2 text-gray-300 list-disc list-inside">
+                            <li>Meningkatkan performa toko online dengan strategi data-driven.</li>
+                            <li>Menghadirkan desain visual yang menarik dan profesional.</li>
+                            <li>Membantu pelaku UMKM memahami potensi digital marketing.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Team Structure Section (Behind The Scene) -->
+        <section id="team" class="py-16 md:py-24 bg-gray-900 section-fade-in">
+             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold gold-text mb-4">TIM DI BALIK LAYAR</h2>
+                <p class="text-gray-400 mb-12 text-lg">Kami manusia, bukan robot. Kenali *squad* yang akan membantumu mendominasi.</p>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">
+                    
+                    <!-- Team Member 1 -->
+                    <div class="p-4 rounded-xl bg-black-custom border border-red-900 shadow-xl transition-transform hover:scale-105">
+                        <i data-lucide="crown" class="w-6 h-6 gold-text mb-1 mx-auto"></i>
+                        <h3 class="text-sm font-semibold gold-text">Alexius Vian</h3>
+                        <p class="text-xs text-gray-400">Project Manager</p>
+                        <p class="text-xs italic text-red-400 mt-1">"Perfeksionis Spreadsheet"</p>
+                    </div>
+                     <!-- Team Member 2 -->
+                    <div class="p-4 rounded-xl maroon-bg shadow-xl text-white transition-transform hover:scale-105">
+                        <i data-lucide="trending-up" class="w-6 h-6 gold-text mb-1 mx-auto"></i>
+                        <h3 class="text-sm font-semibold gold-text">Damar & Samuel</h3>
+                        <p class="text-xs text-gray-200">Digital Marketing</p>
+                        <p class="text-xs italic text-yellow-400 mt-1">"The Algorithm Whisperers"</p>
+                    </div>
+                     <!-- Team Member 3 -->
+                    <div class="p-4 rounded-xl bg-black-custom border border-red-900 shadow-xl transition-transform hover:scale-105">
+                        <i data-lucide="pen-tool" class="w-6 h-6 gold-text mb-1 mx-auto"></i>
+                        <h3 class="text-sm font-semibold gold-text">Nabila & Chandra</h3>
+                        <p class="text-xs text-gray-400">Desainer Grafis</p>
+                        <p class="text-xs italic text-red-400 mt-1">"Visual Dominator"</p>
+                    </div>
+                     <!-- Team Member 4 -->
+                    <div class="p-4 rounded-xl maroon-bg shadow-xl text-white transition-transform hover:scale-105">
+                        <i data-lucide="database" class="w-6 h-6 gold-text mb-1 mx-auto"></i>
+                        <h3 class="text-sm font-semibold gold-text">Afif & Dimas</h3>
+                        <p class="text-xs text-gray-200">Data Analyst</p>
+                        <p class="text-xs italic text-yellow-400 mt-1">"The Data Hunters"</p>
+                    </div>
+                     <!-- Team Member 5 -->
+                    <div class="p-4 rounded-xl bg-black-custom border border-red-900 shadow-xl transition-transform hover:scale-105">
+                        <i data-lucide="message-square" class="w-6 h-6 gold-text mb-1 mx-auto"></i>
+                        <h3 class="text-sm font-semibold gold-text">Fallah & Kevin</h3>
+                        <p class="text-xs text-gray-400">Customer Service</p>
+                        <p class="text-xs italic text-red-400 mt-1">"Customer Whisperer"</p>
+                    </div>
+                     <!-- Team Member 6 -->
+                    <div class="p-4 rounded-xl maroon-bg shadow-xl text-white transition-transform hover:scale-105">
+                        <i data-lucide="wallet" class="w-6 h-6 gold-text mb-1 mx-auto"></i>
+                        <h3 class="text-sm font-semibold gold-text">Deni & Tim</h3>
+                        <p class="text-xs text-gray-200">Finance</p>
+                        <p class="text-xs italic text-yellow-400 mt-1">"ROI Guard"</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Data Visual Section (Hasil Nyata) -->
+        <section id="data-visual" class="py-16 md:py-24 bg-black-custom section-fade-in">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold gold-text mb-4">HASIL NYATA. BICARA ANGKA.</h2>
+                <p class="text-gray-400 mb-12 text-lg">Rata-rata peningkatan performa toko online setelah 90 hari bekerjasama dengan kami.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-white">
+                    <div class="bg-gray-900 p-6 rounded-xl border gold-border shadow-xl">
+                        <p class="text-5xl font-extrabold gold-text mb-2">+45%</p>
+                        <p class="text-lg text-red-400">Peningkatan Penjualan</p>
+                        <p class="text-sm text-gray-400 mt-2">Dalam 2 bulan pertama.</p>
+                    </div>
+                     <div class="maroon-bg p-6 rounded-xl border border-yellow-600 shadow-xl">
+                        <p class="text-5xl font-extrabold gold-text mb-2">+60%</p>
+                        <p class="text-lg text-white">Peningkatan Konversi</p>
+                        <p class="text-sm text-gray-200 mt-2">Dari traffic ke pembelian sukses.</p>
+                    </div>
+                     <div class="bg-gray-900 p-6 rounded-xl border gold-border shadow-xl">
+                        <p class="text-5xl font-extrabold gold-text mb-2">-20%</p>
+                        <p class="text-lg text-red-400">Penurunan Biaya Iklan</p>
+                        <p class="text-sm text-gray-400 mt-2">Efisiensi biaya karena target yang tepat.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section / Quick Service Finder -->
+        <section id="layanan" class="py-16 md:py-24 bg-gray-900 section-fade-in">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold gold-text mb-4">LAYANAN DIGITAL UTAMA</h2>
+                <p class="text-gray-400 mb-8 text-lg">Pilih kekuatan yang akan kamu gunakan untuk menguasai pasar.</p>
+                
+                <!-- Quick Service Finder -->
+                <div class="max-w-3xl mx-auto p-6 rounded-xl maroon-bg mb-12 shadow-2xl">
+                    <h3 class="text-xl font-bold text-white mb-4">Quick Service Finder (Interaktif)</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <select id="service-goal" onchange="filterServices()" class="w-full px-4 py-3 rounded-lg bg-gray-800 border border-gray-700 text-white focus:border-yellow-400 focus:ring-yellow-400">
+                            <option value="all">Aku pengen...</option>
+                            <option value="promosi">Meningkatkan Promosi & Iklan</option>
+                            <option value="optimisasi">Optimisasi Produk & Toko</option>
+                            <option value="branding">Memperkuat Branding Visual</option>
+                        </select>
+                        <div id="service-recommendation" class="text-white text-sm font-medium flex items-center justify-center">
+                            Pilih tujuanmu!
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Layanan Detail -->
+                <div id="service-cards-container" class="grid grid-cols-2 md:grid-cols-3 gap-6 mb-16">
+                    <!-- Layanan 1: Optimisasi Produk -->
+                    <div data-tags="optimisasi" class="service-card p-6 rounded-xl bg-black-custom border border-red-900/50 shadow-xl hover:shadow-[0_0_20px_rgba(255,215,0,0.2)] transition duration-300 transform hover:scale-[1.02]">
+                        <i data-lucide="shopping-cart" class="w-8 h-8 gold-text mb-2 mx-auto"></i>
+                        <h3 class="text-lg font-semibold gold-text">Optimisasi Produk</h3>
+                        <p class="text-xs text-gray-400 mt-1">Upload, optimasi SEO, dan analisis performa produk.</p>
+                    </div>
+                    <!-- Layanan 2: Desain Promosi -->
+                    <div data-tags="promosi branding" class="service-card p-6 rounded-xl maroon-bg text-white shadow-xl hover:shadow-[0_0_20px_rgba(255,215,0,0.2)] transition duration-300 transform hover:scale-[1.02]">
+                        <i data-lucide="palette" class="w-8 h-8 gold-text mb-2 mx-auto"></i>
+                        <h3 class="text-lg font-semibold gold-text">Desain Promosi</h3>
+                        <p class="text-xs text-gray-200 mt-1">Desain visual, banner, dan branding yang mencolok.</p>
+                    </div>
+                    <!-- Layanan 3: Manajemen Iklan -->
+                    <div data-tags="promosi" class="service-card p-6 rounded-xl bg-black-custom border border-red-900/50 shadow-xl hover:shadow-[0_0_20px_rgba(255,215,0,0.2)] transition duration-300 transform hover:scale-[1.02]">
+                        <i data-lucide="megaphone" class="w-8 h-8 gold-text mb-2 mx-auto"></i>
+                        <h3 class="text-lg font-semibold gold-text">Manajemen Iklan</h3>
+                        <p class="text-xs text-gray-400 mt-1">Strategi campaign efektif untuk semua *marketplace*.</p>
+                    </div>
+                    <!-- Layanan 4: Analisis Data -->
+                    <div data-tags="optimisasi" class="service-card p-6 rounded-xl maroon-bg text-white shadow-xl hover:shadow-[0_0_20px_rgba(255,215,0,0.2)] transition duration-300 transform hover:scale-[1.02]">
+                        <i data-lucide="line-chart" class="w-8 h-8 gold-text mb-2 mx-auto"></i>
+                        <h3 class="text-lg font-semibold gold-text">Analisis Data</h3>
+                        <p class="text-xs text-gray-200 mt-1">Laporan performa mingguan untuk keputusan cepat.</p>
+                    </div>
+                    <!-- Layanan 5: Pelayanan Pelanggan -->
+                    <div data-tags="optimisasi" class="service-card p-6 rounded-xl bg-black-custom border border-red-900/50 shadow-xl hover:shadow-[0_0_20px_rgba(255,215,0,0.2)] transition duration-300 transform hover:scale-[1.02]">
+                        <i data-lucide="users" class="w-8 h-8 gold-text mb-2 mx-auto"></i>
+                        <h3 class="text-lg font-semibold gold-text">Pelayanan Pelanggan</h3>
+                        <p class="text-xs text-gray-400 mt-1">Tim CS profesional untuk komunikasi pelanggan.</p>
+                    </div>
+                    <!-- Layanan 6: Strategi Marketing -->
+                    <div data-tags="promosi branding" class="service-card p-6 rounded-xl maroon-bg text-white shadow-xl hover:shadow-[0_0_20px_rgba(255,215,0,0.2)] transition duration-300 transform hover:scale-[1.02]">
+                        <i data-lucide="target" class="w-8 h-8 gold-text mb-2 mx-auto"></i>
+                        <h3 class="text-lg font-semibold gold-text">Strategi Marketing</h3>
+                        <p class="text-xs text-gray-200 mt-1">Perencanaan strategi berbasis data dan tren pasar.</p>
+                    </div>
+                </div>
+
+                <!-- Pricing Packages -->
+                <h3 class="text-2xl font-bold gold-text mb-8">PILIH PAKET DOMINASI</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
+                    <!-- Basic -->
+                    <div class="bg-gray-900 rounded-xl border border-red-900 p-8 shadow-2xl transition duration-300 hover:scale-[1.03] hover:border-yellow-600">
+                        <h4 class="text-2xl font-bold gold-text mb-2">Basic</h4>
+                        <p class="text-4xl font-extrabold gold-text mb-6">Rp700K<span class="text-base text-gray-500 font-normal">/Bulan</span></p>
+                        <ul class="space-y-3 text-gray-300 mb-8">
+                            <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 gold-text mr-2"></i> Optimasi 30 produk</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 gold-text mr-2"></i> 2–3 desain banner</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 gold-text mr-2"></i> Konsultasi bulanan</li>
+                        </ul>
+                        <a href="#kontak" class="maroon-bg text-white w-full text-center block py-3 rounded-lg font-bold hover:bg-red-700">Pilih Paket</a>
+                    </div>
+                    <!-- Standard (Recommended) -->
+                    <div class="bg-black-custom rounded-xl border-4 gold-border p-8 shadow-[0_0_60px_rgba(255,215,0,0.6)] relative transition duration-500 scale-[1.05]">
+                        <div class="absolute -top-4 right-4 maroon-bg text-white px-4 py-1 rounded-full text-sm font-bold shadow-lg">FAVORIT!</div>
+                        <h4 class="text-2xl font-bold gold-text mb-2">Standard</h4>
+                        <p class="text-4xl font-extrabold gold-text mb-6">Rp1.2JT<span class="text-base text-gray-500 font-normal">/Bulan</span></p>
+                        <ul class="space-y-3 text-gray-300 mb-8">
+                            <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 gold-text mr-2"></i> Optimasi 50 produk & SEO penuh</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 gold-text mr-2"></i> 5 desain banner & promosi dasar</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 gold-text mr-2"></i> Laporan bulanan komprehensif</li>
+                        </ul>
+                        <a href="#kontak" class="btn-gold w-full text-center block py-3 rounded-lg font-bold hover:bg-yellow-200">Pilih Paket Ini</a>
+                    </div>
+                    <!-- Premium -->
+                    <div class="bg-gray-900 rounded-xl border border-red-900 p-8 shadow-2xl transition duration-300 hover:scale-[1.03] hover:border-yellow-600">
+                        <h4 class="text-2xl font-bold gold-text mb-2">Premium</h4>
+                        <p class="text-4xl font-extrabold gold-text mb-6">Rp2.5JT<span class="text-base text-gray-500 font-normal">/Bulan</span></p>
+                        <ul class="space-y-3 text-gray-300 mb-8">
+                            <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 gold-text mr-2"></i> Optimasi tak terbatas & CS penuh</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 gold-text mr-2"></i> Konten harian & branding total</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 gold-text mr-2"></i> Manajemen iklan berbayar lengkap</li>
+                        </ul>
+                        <a href="#kontak" class="maroon-bg text-white w-full text-center block py-3 rounded-lg font-bold hover:bg-red-700">Pilih Paket</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Section -->
+        <section id="portofolio" class="py-16 md:py-24 bg-black-custom section-fade-in">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold gold-text mb-4">PORTOFOLIO KAMI</h2>
+                <p class="text-gray-400 mb-12 text-lg">Bukti nyata dari klien yang telah sukses berkat dominasi digital.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Portfolio Item 1: Case Study -->
+                    <div class="rounded-xl overflow-hidden bg-gray-900 shadow-2xl group border border-red-900/50 hover:border-yellow-600 transition duration-500 transform hover:-translate-y-1">
+                        <img src="https://placehold.co/600x400/6B0A0A/FFD700?text=Case+Study+Batik" alt="Toko Batik Raya" class="w-full h-48 object-cover group-hover:scale-[1.05] transition-transform duration-500">
+                        <div class="p-6 text-left">
+                            <span class="text-xs maroon-bg text-white px-2 py-1 rounded-full mb-2 inline-block">CASE STUDY</span>
+                            <h3 class="text-xl font-bold gold-text mb-2">Batik Raya: 12 → 89 Order/Bulan</h3>
+                            <p class="text-sm text-gray-300">Peningkatan penjualan **35%** dalam 2 bulan melalui optimisasi dan visual baru.</p>
+                            <a href="#" class="text-yellow-400 text-sm font-semibold mt-2 inline-block hover:underline">Lihat Detail Laporan &rightarrow;</a>
+                        </div>
+                    </div>
+                    <!-- Portfolio Item 2 -->
+                    <div class="rounded-xl overflow-hidden bg-gray-900 shadow-2xl group border border-red-900/50 hover:border-yellow-600 transition duration-500 transform hover:-translate-y-1">
+                        <img src="https://placehold.co/600x400/6B0A0A/FFD700?text=Kopi+Surya" alt="Kopi Surya" class="w-full h-48 object-cover group-hover:scale-[1.05] transition-transform duration-500">
+                        <div class="p-6 text-left">
+                            <span class="text-xs bg-gray-600 text-white px-2 py-1 rounded-full mb-2 inline-block">BRANDING</span>
+                            <h3 class="text-xl font-bold gold-text mb-2">Kopi Surya: Branding Total</h3>
+                            <p class="text-sm text-gray-300">Branding digital & manajemen iklan TikTok Ads → *engagement* naik 2x lipat.</p>
+                        </div>
+                    </div>
+                    <!-- Portfolio Item 3 -->
+                    <div class="rounded-xl overflow-hidden bg-gray-900 shadow-2xl group border border-red-900/50 hover:border-yellow-600 transition duration-500 transform hover:-translate-y-1">
+                        <img src="https://placehold.co/600x400/6B0A0A/FFD700?text=Toko+Anugerah" alt="Toko Anugerah" class="w-full h-48 object-cover group-hover:scale-[1.05] transition-transform duration-500">
+                        <div class="p-6 text-left">
+                            <span class="text-xs bg-gray-600 text-white px-2 py-1 rounded-full mb-2 inline-block">SEO & OPTIMASI</span>
+                            <h3 class="text-xl font-bold gold-text mb-2">Toko Anugerah: SEO Mastery</h3>
+                            <p class="text-sm text-gray-300">Foto produk & deskripsi SEO-friendly → performa klik meningkat 50%.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="#" class="btn-gold px-8 py-3 rounded-lg font-bold mt-12 inline-block">Lihat Semua Portofolio</a>
+            </div>
+        </section>
+
+        <!-- Testimonial Section (Interaktif dengan Reaksi) -->
+        <section id="testimoni" class="py-16 md:py-24 maroon-bg section-fade-in">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">DINDING TESTIMONI</h2>
+                <p class="text-gray-200 mb-12 text-lg">Bukti kepercayaan dari klien yang telah merasakan dominasi digital.</p>
+                
+                <div id="testimonial-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-left relative">
+                    <!-- Testimonial Cards will be inserted here by JavaScript (Firebase Listener) -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Mini Blog / Insight -->
+        <section id="blog" class="py-16 md:py-24 bg-black-custom section-fade-in">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                 <h2 class="text-3xl md:text-4xl font-bold gold-text mb-4">MINI INSIGHT DARI BANG REYY</h2>
+                <p class="text-gray-400 mb-12 text-lg">Tips singkat bergaya santai. Wawasan secepat kilat untuk bisnismu.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-gray-900 p-6 rounded-xl border border-red-900/50 shadow-xl text-left transition-transform hover:scale-105">
+                        <span class="text-xs maroon-bg text-white px-2 py-1 rounded-full mb-3 inline-block">TIPS FOTO</span>
+                        <h3 class="text-lg font-bold gold-text mb-2">Trik Foto Produk 60 Detik</h3>
+                        <p class="text-sm text-gray-400">Gunakan cahaya alami dan filter simple. Jangan *over-edit*!</p>
+                        <a href="#" class="text-yellow-400 text-sm mt-3 inline-block hover:underline">Baca &rightarrow;</a>
+                    </div>
+                    <div class="bg-gray-900 p-6 rounded-xl border border-red-900/50 shadow-xl text-left transition-transform hover:scale-105">
+                        <span class="text-xs maroon-bg text-white px-2 py-1 rounded-full mb-3 inline-block">IKLAN</span>
+                        <h3 class="text-lg font-bold gold-text mb-2">Nggak Perlu Budget Gede</h3>
+                        <p class="text-sm text-gray-400">Fokus pada 10% target audiens yang paling loyal.</p>
+                        <a href="#" class="text-yellow-400 text-sm mt-3 inline-block hover:underline">Baca &rightarrow;</a>
+                    </div>
+                     <div class="bg-gray-900 p-6 rounded-xl border border-red-900/50 shadow-xl text-left transition-transform hover:scale-105">
+                        <span class="text-xs maroon-bg text-white px-2 py-1 rounded-full mb-3 inline-block">SEO</span>
+                        <h3 class="text-lg font-bold gold-text mb-2">Hati-Hati Copy Paste</h3>
+                        <p class="text-sm text-gray-400">Deskripsi unik = peringkat lebih baik. Jangan malas!</p>
+                        <a href="#" class="text-yellow-400 text-sm mt-3 inline-block hover:underline">Baca &rightarrow;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="py-16 md:py-24 bg-gray-900 section-fade-in">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl md:text-4xl font-bold gold-text mb-12 text-center">PERTANYAAN YANG SERING DIAJUKAN</h2>
+                
+                <div class="space-y-4">
+                    <!-- FAQ Item 1 -->
+                    <div class="rounded-xl bg-black-custom border border-yellow-600/50 overflow-hidden">
+                        <button class="faq-toggle w-full flex justify-between items-center p-5 text-lg font-semibold gold-text hover:bg-gray-800 transition duration-300">
+                            Berapa lama proses pengerjaan setiap proyek?
+                            <i data-lucide="chevron-down" class="w-5 h-5 transition-transform duration-500"></i>
+                        </button>
+                        <div class="faq-answer px-5 text-gray-300">
+                            <p class="pb-5">Tergantung skala proyek. Biasanya 1–2 minggu untuk optimisasi toko, dan 3–4 minggu untuk *full branding & campaign*. Kami selalu mengutamakan kecepatan dan presisi.</p>
+                        </div>
+                    </div>
+                    <!-- FAQ Item 2 -->
+                    <div class="rounded-xl bg-black-custom border border-yellow-600/50 overflow-hidden">
+                        <button class="faq-toggle w-full flex justify-between items-center p-5 text-lg font-semibold gold-text hover:bg-gray-800 transition duration-300">
+                            Apakah bisa *request* desain sesuai gaya *brand* kami?
+                            <i data-lucide="chevron-down" class="w-5 h-5 transition-transform duration-500"></i>
+                        </button>
+                        <div class="faq-answer px-5 text-gray-300">
+                            <p class="pb-5">Tentu! Tim desain kami akan menyesuaikan *tone* warna, gaya visual, dan karakter sesuai identitas *brand* kamu. Kami menciptakan desain yang mencolok dan tak terlupakan.</p>
+                        </div>
+                    </div>
+                    <!-- FAQ Item 3 -->
+                    <div class="rounded-xl bg-black-custom border border-yellow-600/50 overflow-hidden">
+                        <button class="faq-toggle w-full flex justify-between items-center p-5 text-lg font-semibold gold-text hover:bg-gray-800 transition duration-300">
+                            Apakah layanan ini mencakup semua *marketplace*?
+                            <i data-lucide="chevron-down" class="w-5 h-5 transition-transform duration-500"></i>
+                        </button>
+                        <div class="faq-answer px-5 text-gray-300">
+                            <p class="pb-5">Kami mendukung Shopee, Tokopedia, Lazada, TikTok Shop, dan integrasi ke *website e-commerce* pribadi. Kami siap mendominasi platform mana pun!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-12">
+                    <a href="#kontak" class="btn-gold px-8 py-3 rounded-lg font-bold">Langsung Konsultasi</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="kontak" class="py-16 md:py-24 maroon-bg section-fade-in">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4 text-center">JADWALKAN DOMINASI DIGITALMU</h2>
+                <p class="text-gray-200 mb-12 text-center text-lg">Konsultasikan kebutuhanmu. Waktu berharga, jangan sia-siakan!</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Contact Form -->
+                    <div class="bg-black-custom p-8 rounded-xl border border-yellow-600 shadow-2xl">
+                        <h3 class="text-xl font-bold gold-text mb-4">Formulir Ngobrol Santai</h3>
+                        <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                            <div>
+                                <label for="name" class="block text-sm font-medium gold-text mb-1">Nama Lengkap</label>
+                                <input type="text" id="name" name="name" required class="w-full px-4 py-3 rounded-lg bg-gray-900 border border-gray-700 text-white focus:border-yellow-400 focus:ring-yellow-400">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium gold-text mb-1">Email</label>
+                                <input type="email" id="email" name="email" required class="w-full px-4 py-3 rounded-lg bg-gray-900 border border-gray-700 text-white focus:border-yellow-400 focus:ring-yellow-400" oninput="validateEmail(this)">
+                                <span id="email-error" class="text-xs text-red-400 mt-1 hidden">Format email salah.</span>
+                            </div>
+                            <div>
+                                <label for="phone" class="block text-sm font-medium gold-text mb-1">Nomor WhatsApp</label>
+                                <input type="tel" id="phone" name="phone" required class="w-full px-4 py-3 rounded-lg bg-gray-900 border border-gray-700 text-white focus:border-yellow-400 focus:ring-yellow-400">
+                            </div>
+                            <div>
+                                <label for="service" class="block text-sm font-medium gold-text mb-1">Pilih Paket</label>
+                                <select id="service" name="service" required class="w-full px-4 py-3 rounded-lg bg-gray-900 border border-gray-700 text-white focus:border-yellow-400 focus:ring-yellow-400">
+                                    <option value="" disabled selected>-- Pilih Paket --</option>
+                                    <option value="Basic">Paket Basic (Rp700.000)</option>
+                                    <option value="Standard">Paket Standard (Rp1.200.000)</option>
+                                    <option value="Premium">Paket Premium (Rp2.500.000)</option>
+                                    <option value="Lainnya">Kebutuhan Kustom</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="message" class="block text-sm font-medium gold-text mb-1">Pesan / Detail Kebutuhan</label>
+                                <textarea id="message" name="message" rows="3" required class="w-full px-4 py-3 rounded-lg bg-gray-900 border border-gray-700 text-white focus:border-yellow-400 focus:ring-yellow-400"></textarea>
+                            </div>
+                            
+                            <div id="form-message" class="text-center font-medium mt-4 text-white"></div>
+
+                            <div>
+                                <button type="submit" class="btn-gold w-full py-3 rounded-lg font-bold text-lg uppercase tracking-wider hover:shadow-xl">
+                                    KIRIM PERMINTAAN KONSULTASI
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Location & Map Embed -->
+                    <div class="bg-black-custom p-8 rounded-xl border border-yellow-600 shadow-2xl">
+                        <h3 class="text-xl font-bold gold-text mb-4">Lokasi Kami</h3>
+                        <p class="text-gray-300 mb-4">Kami berbasis di Surabaya, Indonesia, namun melayani *brand* secara global.</p>
+                        
+                        <!-- Google Maps Embed (Placeholder for Canvas environment) -->
+                        <div class="relative h-64 w-full rounded-lg overflow-hidden border border-gray-700 mb-4">
+                           <iframe src="https://maps.google.com/maps?q=Surabaya&t=&z=13&ie=UTF8&iwloc=&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+
+                        <a href="https://maps.app.goo.gl/YourActualLocation" target="_blank" class="maroon-bg text-white w-full text-center block py-3 rounded-lg font-bold hover:bg-red-700 transition">
+                            <i data-lucide="map-pin" class="w-5 h-5 inline-block mr-2"></i> Buka di Google Maps
+                        </a>
+                        
+                        <div class="mt-6 pt-4 border-t border-red-800">
+                            <h3 class="text-lg font-bold gold-text mb-2">Jam Operasional</h3>
+                            <p class="text-gray-300">Senin - Sabtu: 09.00 - 18.00 WIB</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 border-t border-red-900/50 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-gray-400">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8">
+                <!-- About -->
+                <div>
+                    <div class="text-2xl font-extrabold gold-text tracking-wider mb-4">DIO<span class="maroon-bg px-1 rounded-sm text-black ml-1">AGENCY</span></div>
+                    <p class="text-sm">DIO Agency membantu UMKM tumbuh di dunia digital melalui strategi e-commerce dan branding profesional.</p>
+                    <!-- Share Button -->
+                    <div class="mt-4 flex space-x-3">
+                         <button onclick="sharePage('WhatsApp')" class="text-gray-500 hover:text-green-500 transition"><i data-lucide="message-square" class="w-5 h-5"></i></button>
+                         <button onclick="sharePage('Instagram')" class="text-gray-500 hover:text-pink-500 transition"><i data-lucide="instagram" class="w-5 h-5"></i></button>
+                         <button onclick="sharePage('Twitter')" class="text-gray-500 hover:text-blue-500 transition"><i data-lucide="twitter" class="w-5 h-5"></i></button>
+                    </div>
+                </div>
+                <!-- Links -->
+                <div>
+                    <h4 class="text-lg font-bold gold-text mb-3">Link Cepat</h4>
+                    <ul class="space-y-1">
+                        <li><a href="#layanan" class="hover:text-yellow-400 transition">Layanan Kami</a></li>
+                        <li><a href="#portofolio" class="hover:text-yellow-400 transition">Portofolio</a></li>
+                        <li><a href="#testimoni" class="hover:text-yellow-400 transition">Testimoni Klien</a></li>
+                        <li><a href="#faq" class="hover:text-yellow-400 transition">FAQ</a></li>
+                    </ul>
+                </div>
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-lg font-bold gold-text mb-3">Hubungi Kami</h4>
+                    <ul class="space-y-1">
+                        <li><i data-lucide="mail" class="w-4 h-4 inline-block mr-2"></i>Email: <a href="mailto:info@digitalboost.id" class="hover:text-yellow-400 transition">info@digitalboost.id</a></li>
+                        <li><i data-lucide="message-circle" class="w-4 h-4 inline-block mr-2"></i>WhatsApp: <a href="https://wa.me/6287812345678" class="hover:text-yellow-400 transition">+62 878-DIO-XXXX</a></li>
+                        <li><i data-lucide="instagram" class="w-4 h-4 inline-block mr-2"></i>Instagram: <a href="#" class="hover:text-yellow-400 transition">@dioagency.id</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="text-center border-t border-gray-700 pt-6 mt-6">
+                <p class="text-sm">© 2025 DIO Agency — All Rights Reserved</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ZA WARUDO Login Modal (Admin Access) -->
+    <div id="login-modal" class="fixed inset-0 bg-black bg-opacity-80 z-[100] hidden flex items-center justify-center p-4">
+        <div class="bg-gray-900 rounded-xl p-8 w-full max-w-md border-4 gold-border shadow-[0_0_50px_rgba(255,215,0,0.5)]">
+            <div class="flex justify-between items-start mb-6">
+                <h2 class="text-3xl font-extrabold gold-text">ZA WARUDO</h2>
+                <button onclick="toggleLoginModal(false)" class="text-gray-500 hover:text-red-500 transition">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <p class="text-gray-300 mb-6">Akses ke data rahasia agensi. Fitur ini menggunakan otentikasi Canvas untuk keamanan.</p>
+
+            <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                <p class="text-sm text-yellow-400">Tekan tombol di bawah untuk verifikasi akses tim menggunakan token sistem.</p>
+                <button type="submit" class="maroon-bg text-white w-full py-3 rounded-lg font-bold text-lg hover:bg-red-700 transition">
+                    Verifikasi Akses Tim
+                </button>
+            </form>
+            <div id="login-message" class="text-center font-medium mt-4 text-white"></div>
+        </div>
+    </div>
+
+    <!-- Easter Egg Modal -->
+    <div id="easter-egg-modal" class="fixed inset-0 bg-black bg-opacity-80 z-[100] hidden flex items-center justify-center p-4">
+        <div class="bg-gray-900 rounded-xl p-8 w-full max-w-sm border-4 gold-border shadow-[0_0_50px_rgba(255,215,0,0.5)] text-center">
+            <h3 class="text-3xl font-extrabold gold-text mb-4">Bang Reyy Detected! 😎</h3>
+            <p class="text-gray-300 mb-6">Kamu berhasil menemukan *Easter Egg*! Mau join team Boost Agency? Waktunya mendominasi!</p>
+            <a href="https://wa.me/6287812345678" target="_blank" class="maroon-bg text-white px-6 py-3 rounded-lg font-bold text-lg hover:bg-red-700 transition duration-300 inline-block">
+                Kirim Pesan ke Bang Reyy
+            </a>
+            <button onclick="document.getElementById('easter-egg-modal').classList.add('hidden')" class="block w-full text-gray-400 mt-4 hover:text-yellow-400">Tutup</button>
+        </div>
+    </div>
+    
+    <!-- Link External JavaScript -->
+    <script type="module" src="main.js"></script>
+    <script>
+        // Panggil Lucide Icons lagi untuk memastikan semua ikon di HTML dirender setelah JS dimuat
+        window.addEventListener('load', () => lucide.createIcons());
+    </script>
+</body>
+</html>
+
